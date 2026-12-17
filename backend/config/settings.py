@@ -239,8 +239,14 @@ else:
 
 # Celery
 CELERY_TASK_ALWAYS_EAGER = os.environ.get("CELERY_TASK_ALWAYS_EAGER", "True").lower() in ("true", "1", "yes")
-CELERY_BROKER_URL = "memory://" if CELERY_TASK_ALWAYS_EAGER else os.environ.get("CELERY_BROKER_URL", "redis://127.0.0.1:6390/1")
-CELERY_RESULT_BACKEND = "cache+memory://" if CELERY_TASK_ALWAYS_EAGER else os.environ.get("CELERY_RESULT_BACKEND", "redis://127.0.0.1:6390/2")
+CELERY_BROKER_URL = (
+    "memory://" if CELERY_TASK_ALWAYS_EAGER else os.environ.get("CELERY_BROKER_URL", "redis://127.0.0.1:6390/1")
+)
+CELERY_RESULT_BACKEND = (
+    "cache+memory://"
+    if CELERY_TASK_ALWAYS_EAGER
+    else os.environ.get("CELERY_RESULT_BACKEND", "redis://127.0.0.1:6390/2")
+)
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"

@@ -78,6 +78,7 @@ class DeliveryService:
             assignment.status = DeliveryAssignment.Status.REJECTED
             assignment.rejection_reason = reason
             assignment.save(update_fields=["status", "rejection_reason", "updated_at"])
+            assignment.order.refresh_from_db()
             if assignment.order.status == Order.Status.DELIVERY_ASSIGNED:
                 OrderStateMachine.transition(
                     assignment.order,

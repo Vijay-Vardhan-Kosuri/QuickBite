@@ -1,0 +1,1 @@
+"""Delivery assignment application package."""

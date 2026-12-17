@@ -1,0 +1,1 @@
+"""Restaurant branches application package."""

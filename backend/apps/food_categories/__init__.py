@@ -1,0 +1,1 @@
+"""Food categories application package."""

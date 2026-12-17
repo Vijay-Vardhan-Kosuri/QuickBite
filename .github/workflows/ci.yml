@@ -1,0 +1,17 @@
+name: QuickBite CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    uses: ./.github/workflows/backend-tests.yml
+  frontend:
+    uses: ./.github/workflows/frontend-tests.yml
+  quality:
+    uses: ./.github/workflows/code-quality.yml
+  security:
+    uses: ./.github/workflows/security-scan.yml

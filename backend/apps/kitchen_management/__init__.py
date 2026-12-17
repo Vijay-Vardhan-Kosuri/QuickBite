@@ -1,0 +1,1 @@
+"""Kitchen management application package."""

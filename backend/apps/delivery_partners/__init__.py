@@ -1,0 +1,1 @@
+"""Delivery partners application package."""

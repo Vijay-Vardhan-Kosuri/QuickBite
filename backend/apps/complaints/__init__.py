@@ -1,0 +1,1 @@
+"""Complaints application package."""

@@ -1,0 +1,24 @@
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+staticfiles/
+media/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node / Vite / React
+node_modules/
+frontend/dist/
+frontend/coverage/
+playwright-report/
+test-results/
+
+# Environment
+.env
+.env.local
+*.log
